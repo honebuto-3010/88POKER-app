@@ -1,4 +1,4 @@
-const CACHE_NAME = "shikoku-henro-dice-v3";
+const CACHE_NAME = "shikoku-henro-dice-v4";
 
 // キャッシュする全ファイル一覧（現在の最新構成に完全一致）
 const ASSETS_TO_CACHE = [
