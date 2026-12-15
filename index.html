@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="images/192-icon.png">
+    <link rel="apple-touch-icon" href="images/180-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0000aa">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIKOKU HENRO ADVENTURE - ダイスポーカー</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/game.css">
+</head>
+
+<body class="theme-tokushima">
+
+    <!-- 上部ステータスウィンドウ（ドラクエ・レトロRPG風） -->
+    <header class="rpg-window header-window">
+        <div class="temple-info">
+            <span id="templeNumber">第 1 番札所</span>
+            <span id="templeName">【霊山寺】</span>
+        </div>
+        <div class="header-buttons">
+            <button id="helpBtn" class="mini-btn">役</button>
+            <button id="titleBackBtn" class="mini-btn">TITLE</button>
+        </div>
+    </header>
+
+    <!-- メインゲーム画面（Canvas） -->
+    <main class="game-main">
+        <canvas id="gameCanvas" width="360" height="400"></canvas>
+
+        <!-- メッセージウィンドウ -->
+        <div class="rpg-window message-window">
+            <p id="messageText">霊山寺の赤鬼が 勝負を 挑んできた！</p>
+        </div>
+
+        <!-- 操作ボタン -->
+        <div class="controls">
+            <button id="rollBtn" class="rpg-btn">▶ サイコロを振る (残り3回)</button>
+            <button id="battleBtn" class="rpg-btn battle-btn" style="display: none;">▶ これで勝負する！</button>
+            <button id="nextBtn" class="rpg-btn next-btn" style="display: none;">▶ 次の札所へ</button>
+        </div>
+    </main>
+
+    <!-- 御朱印獲得モーダル -->
+    <div id="goshuinModal" class="modal-overlay" style="display: none;">
+        <div class="rpg-window modal-content">
+            <h2 class="modal-title">✨ 御朱印 獲得！ ✨</h2>
+            <!-- 御朱印帳のページ風デザイン -->
+            <div class="goshuin-card">
+                <div class="goshuin-header">四国八十八ヶ所霊場</div>
+                <div class="goshuin-stamp">
+                    <span>奉拝</span>
+                    <strong id="modalTempleName">霊山寺</strong>
+                </div>
+                <div class="goshuin-footer" id="modalStageNum">第 1 番札所</div>
+            </div>
+
+            <p class="modal-msg">納経帳に 記録されました！</p>
+
+            <div class="modal-buttons">
+                <button id="modalCloseBtn" class="rpg-btn next-btn">▶ 次の札所へ進む</button>
+                <button id="modalBookBtn" class="rpg-btn">▶ 納経帳を見る</button>
+            </div>
+        </div>
+    </div>
+        <!-- 役の強さ一覧モーダル（独立して配置！） -->
+    <div id="helpModal" class="modal-overlay" style="display: none;">
+        <div class="rpg-window help-content">
+            <h2 class="modal-title">🎲 役の強さ（強い順）</h2>
+            <ul class="hand-list">
+                <li><strong>1. ファイブカード</strong><span>同じ目が5つ</span></li>
+                <li><strong>2. フォーカード</strong><span>同じ目が4つ</span></li>
+                <li><strong>3. フルハウス</strong><span>3つ揃い ＋ 2つ揃い</span></li>
+                <li><strong>4. ストレート</strong><span>1-2-3-4-5 または 2-3-4-5-6</span></li>
+                <li><strong>5. スリーカード</strong><span>同じ目が3つ</span></li>
+                <li><strong>6. ツーペア</strong><span>2つ揃いが2組</span></li>
+                <li><strong>7. ワンペア</strong><span>同じ目が2つ</span></li>
+                <li><strong>8. ブタ</strong><span>役なし（最大数字で勝負）</span></li>
+            </ul>
+            <p class="help-note">※同じ役同士なら「数字が大きい方」の勝ち！<br>（1が一番弱く、6が一番強い）</p>
+            <button id="closeHelpBtn" class="rpg-btn next-btn" style="text-align: center;">▶ とじる</button>
+        </div>
+    </div>
+
+    <!-- 既存のJSファイルを順番に読み込み -->
+    <script src="js/temples.js"></script>
+    <script src="js/save.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/game.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js");
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#0000aa">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>御朱印帳</title>
+    <link rel="stylesheet" href="css/goshuin.css">
+</head>
+
+<body>
+    <!-- タイトル -->
+    <div id="titleBox">
+        四国八十八ヶ所遍路の旅 ~納経帳~
+    </div>
+
+    <!-- 収集状況 -->
+    <div id="statusBox">
+        納経率：<span id="collectionRate">0 / 88</span>
+    </div>
+
+    <!-- 御朱印一覧 -->
+    <div id="goshuinBook">
+
+        <div id="goshuinList">
+
+        </div>
+
+    </div>
+
+    <!-- ボタン -->
+    <div id="buttonArea">
+        <button id="backButton">
+            ← タイトルへ戻る
+        </button>
+        <button id="resetGoshuinBtn" style="margin-top: 10px; border-color: #f87171; color: #fca5a5;">
+            × 記録をリセット
+        </button>
+    </div>
+
+    <script src="js/sounds.js"></script>
+    <script src="js/goshuin.js"></script>
+</body>
+
+</html>
