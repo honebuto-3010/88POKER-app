@@ -1,4 +1,4 @@
-const CACHE_NAME = "shikoku-henro-dice-v2";
+const CACHE_NAME = "shikoku-henro-dice-v3";
 
 // キャッシュする全ファイル一覧（現在の最新構成に完全一致）
 const ASSETS_TO_CACHE = [
@@ -43,11 +43,15 @@ const ASSETS_TO_CACHE = [
 
     // 音声ファイル
     "./sounds/title.mp3",
-    "./sounds/stage.mp3",
     "./sounds/goshuin.mp3",
+    "./sounds/areaclear.mp3",
+    "./sounds/staffroll.mp3",
     "./sounds/clear.mp3",
     "./sounds/pause.mp3",
-    "./sounds/reset.mp3"
+    "./sounds/reset.mp3",
+    "./sounds/win.mp3",
+    "./sounds/lose.mp3"
+
 ];
 
 // インストール時に全ファイルをキャッシュ
@@ -97,3 +101,4 @@ self.addEventListener("fetch", (event) => {
             })
     );
 });
+
