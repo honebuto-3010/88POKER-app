@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kochi clear</title> <!-- ← 愛媛は Ehime clear、香川は Kagawa clear に変更 -->
+
+    <meta name="theme-color" content="#000077">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../images/192-icon.png">
+    <link rel="apple-touch-icon" href="../images/192-icon.png">
+
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/areaClear.css">
+</head>
+
+<body data-next="../index.html">
+
+<div class="container">
+
+    <h1>
+        
+        高知霊場制覇
+        
+    </h1>
+
+    <div
+        id="message"
+        class="message"
+        data-text="修行の道場を踏破
+
+第二十四番 最御崎寺から
+第三十九番 延光寺まで
+
+太平洋を望む長い道のりを
+乗り越えました
+
+おめでとうございます！">
+    </div>
+
+    <button id="nextBtn" style="display:none;">
+        ▶ 愛媛へ進む
+    </button>
+
+</div>
+
+    <!-- 1. 先に sounds.js を読み込む（1つ上の階層なので ../ を付ける） -->
+    <script src="../js/sounds.js"></script>
+    <!-- 2. その後で areaClear.js を読み込む -->
+    <script src="../js/areaClear.js"></script>
+
+</body>
+</html>

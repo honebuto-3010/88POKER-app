@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- 1. スマホでのダブルタップ拡大防止 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tokushima clear</title>
+
+    <!-- 2. PWA設定（manifest.json と同じテーマカラー・アイコンを適用） -->
+    <meta name="theme-color" content="#000077">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../images/192-icon.png">
+    <link rel="apple-touch-icon" href="../images/192-icon.png">
+
+    <!-- 3. レトロゲーム風フォント -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <!-- 4. スタイルシート -->
+    <link rel="stylesheet" href="../css/areaClear.css">
+</head>
+
+
+<body data-next="../index.html">
+    <div class="container">
+
+        <h1>
+
+            徳島霊場制覇
+
+        </h1>
+
+        <div id="message" class="message" data-text="発心の道場を踏破|第一番 霊山寺から|第二十三番 薬王寺まで||おめでとうございます！">
+        </div>
+
+        <button id="nextBtn" style="display:none;">
+            ▶ 高知へ進む
+        </button>
+
+    </div>
+    <!-- 1. 先に sounds.js を読み込む（1つ上の階層なので ../ を付ける） -->
+    <script src="../js/sounds.js"></script>
+    <!-- 2. その後で areaClear.js を読み込む -->
+    <script src="../js/areaClear.js"></script>
+</body>
+
+</html>
