@@ -1,0 +1,165 @@
+@charset "utf-8" ;
+*,
+::before,
+::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+ul,
+li {
+    list-style: none;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+body {
+    margin: 0;
+    /* ドラクエの夜空・王宮風の深い紺〜青 */
+    background-color: #000077;
+    background-image: radial-gradient(#0000aa 2px, transparent 2px);
+    background-size: 16px 16px;
+    color: #ffffff;
+    font-family: "Press Start 2P", "DotGothic16", monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100dvh;
+    padding: 16px;
+    user-select: none;
+    image-rendering: pixelated;
+}
+
+/* ドラクエ風 ピクセル多重枠ウィンドウ */
+.title-window {
+    width: 100%;
+    max-width: 480px;
+    padding: 28px 20px;
+    text-align: center;
+    background-color: #000000; /* ドラクエのウィンドウ内側は漆黒が王道！ */
+    border: 4px solid #ffffff;
+    box-shadow:
+        0 0 0 4px #000000,
+        0 0 0 8px #ffffff,
+        8px 8px 0 8px rgba(0, 0, 0, 0.6);
+}
+
+h1 {
+    margin: 0 0 16px 0;
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(20px, 5vw, 32px);
+    line-height: 1.5;
+    letter-spacing: 2px;
+    color: #fde047; /* 黄金のタイトルロゴ */
+    text-shadow:
+        3px 3px 0 #b45309,
+        -1px -1px 0 #000000;
+}
+
+/* サブタイトル（日本語ドットフォント） */
+.title-window p,
+.sub-title {
+    margin: 0 0 28px 0;
+    font-family: "DotGothic16", monospace;
+    font-size: clamp(15px, 3.8vw, 19px);
+    line-height: 1.6;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+/* ドラクエ風 コマンドボタン */
+.menu-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: 60px;
+    margin: 14px auto;
+    padding: 0 24px;
+    background-color: #000000;
+    color: #ffffff;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 2px #000000;
+    font-family: "Press Start 2P", "DotGothic16", monospace;
+    font-size: 16px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    text-align: left;
+    cursor: pointer;
+    transition: none; /* レトロ感を出すためヌルッとさせずパッと切り替える */
+}
+
+/* ホバー・選択時に枠が金色になり文字も光る */
+.menu-btn:hover,
+.menu-btn:focus {
+    background-color: #000088;
+    border-color: #fde047;
+    color: #fde047;
+    outline: none;
+}
+
+/* ボタンを押した瞬間のへこみ */
+.menu-btn:active {
+    transform: translate(2px, 2px);
+}
+
+/* 無効状態（セーブデータがない時のCONTINUEなど） */
+.menu-btn:disabled {
+    color: #64748b;
+    border-color: #64748b;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .title-window {
+        padding: 22px 14px;
+    }
+
+    h1 {
+        font-size: 18px;
+        letter-spacing: 1px;
+    }
+
+    .menu-btn {
+        height: 54px;
+        font-size: 14px;
+        padding: 0 18px;
+    }
+}
+/* タイトル上のドット絵サイコロアイコン */
+.title-emblem {
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: center;
+    animation: floatDice 2s ease-in-out infinite;
+}
+
+@keyframes floatDice {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* ドラクエ風 ▶ カーソルの点滅アニメーション */
+.cursor {
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.menu-btn:hover:not(:disabled) .cursor,
+.menu-btn:focus:not(:disabled) .cursor {
+    animation: blinkCursor 0.5s steps(2, start) infinite;
+}
+
+@keyframes blinkCursor {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* CONTINUEボタンの進捗テキスト（第○番〜） */
+#continueInfo {
+    font-size: 0.75em;
+    color: #7dd3fc;
+}
