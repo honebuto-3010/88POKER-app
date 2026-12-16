@@ -15,6 +15,7 @@
     <title>SHIKOKU HENRO ADVENTURE - ダイスポーカー</title>
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/map.css">
 </head>
 
 <body class="theme-tokushima">
@@ -26,6 +27,7 @@
             <span id="templeName">【霊山寺】</span>
         </div>
         <div class="header-buttons">
+            <button id="mapBtn" class="mini-btn">地図</button>
             <button id="helpBtn" class="mini-btn">役</button>
             <button id="titleBackBtn" class="mini-btn">TITLE</button>
         </div>
@@ -89,12 +91,37 @@
         </div>
     </div>
 
+        <!-- 四国八十八ヶ所 巡拝図モーダル -->
+    <div id="mapModal" class="modal-overlay" style="display: none;">
+        <div class="rpg-window map-modal-content">
+            <h2 class="modal-title">🗺️ 四国八十八ヶ所 巡拝図</h2>
+            <div class="map-current-status">
+                現在地：<span id="mapCurrentInfo">第 1 番札所 【霊山寺】</span>
+            </div>
+
+            <!-- 地図表示エリア -->
+            <div class="map-viewport" id="mapViewport">
+                <div id="shikokuGrid" class="shikoku-grid"></div>
+            </div>
+
+            <!-- 凡例 -->
+            <div class="map-legend">
+                <span><i class="dot current"></i>現在地</span>
+                <span><i class="dot cleared"></i>納経済</span>
+                <span><i class="dot unvisited"></i>未参拝</span>
+            </div>
+
+            <button id="closeMapBtn" class="rpg-btn next-btn" style="text-align: center; margin-top: 10px;">▶ とじる</button>
+        </div>
+    </div>
+
     <!-- 既存のJSファイルを順番に読み込み -->
     <script src="js/temples.js"></script>
     <script src="js/save.js"></script>
     <script src="js/sounds.js"></script>
     <script src="js/modal.js"></script>
     <script src="js/game.js"></script>
+    <script src="js/map.js"></script>
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
